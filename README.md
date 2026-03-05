@@ -79,11 +79,9 @@ This config's architecture is heavily inspired by [Anatomy of a NixOS Configurat
 - fix stylix taking up so much space by disabeling auto enable and enabeling only for pkgs used
 - find a better way to run the vm (should be doable from nix directly, no sh and qemu stuff directly)
 - test capability of having 2 users with different window managers
-- add tmux and tmux dotfiles
 - disable nvidia dgpu (https://nixos.wiki/wiki/Nvidia) on laptop.
-- checkout if the option `xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];` was the reason for hyprland not working properly. Try setting it to `pkgs.xdg-desktop-portal-wlr`
+- checkout niri wm
 - set global dark theme, probably with gtk.
-- customize status line, probably checkout some i3 rice and copy it.
 - add this for laptop battery consumption:
 ```
   # Disable if devices take long to unsuspend (keyboard, mouse, etc)
@@ -104,3 +102,4 @@ This config's architecture is heavily inspired by [Anatomy of a NixOS Configurat
 ```
 - take a look at this for laptop: https://wiki.nixos.org/wiki/Laptop
 - usefull stuff!!! (https://www.reddit.com/r/NixOS/s/xOWUahWzWH)
+- use nix-ld for a low effort nvim config port
