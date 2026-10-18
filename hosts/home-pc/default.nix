@@ -44,7 +44,7 @@
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "it_IT.UTF-8";
     LC_IDENTIFICATION = "it_IT.UTF-8";
- LC_MEASUREMENT = "it_IT.UTF-8";
+   LC_MEASUREMENT = "it_IT.UTF-8";
     LC_MONETARY = "it_IT.UTF-8";
     LC_NAME = "it_IT.UTF-8";
     LC_NUMERIC = "it_IT.UTF-8";
@@ -187,6 +187,14 @@
     };
   };
 
+  # steam and gaming
+  programs.steam = {
+    enable = true;
+  };
+
+  # for performance, i guess
+  programs.gamemode.enable = true;
+
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
   # programs.mtr.enable = true;
@@ -202,6 +210,8 @@
 
   services.displayManager.ly.enable = true;
   # services.displayManager.ly.settings is broken for now;
+  # try to fix home manager error
+  programs.dconf.enable = true;
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
