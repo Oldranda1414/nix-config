@@ -162,6 +162,14 @@
     google-chrome
     # env loader
     direnv
+    # for gaming I guess
+    lutris
+    winetricks
+    protonup-qt   # optional, for GE-Proton / wine-staging runners
+    wine
+    discord
+    # for thethered hotspot
+    libimobiledevice
   ];
 
   virtualisation.docker.enable = true;
@@ -204,6 +212,10 @@
   # };
 
   # List services that you want to enable:
+
+
+  # for thethered hotspot
+  services.usbmuxd.enable = true;
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
