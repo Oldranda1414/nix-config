@@ -16,7 +16,7 @@
       description = "Leonardo Randacio";
       extraGroups = [ "networkmanager" "wheel" "video" "audio" "docker" ];
       shell = pkgs.zsh;
-      linger = true
+      linger = true;
       packages = with pkgs; [
       ];
     };
