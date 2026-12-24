@@ -72,6 +72,9 @@
     };
   };
 
+  # nscd gets restarted several times in a row at boot, keep systemd from giving up on it
+  systemd.services.nscd.startLimitIntervalSec = 0;
+
   # nvidia stuff
   # nvidia drivers
   services.xserver.videoDrivers = [ "nvidia" ];
