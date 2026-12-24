@@ -22,14 +22,18 @@
       ];
     };
 
-    # Let Claude Code on the laptop restart this PC over SSH without a password.
-    # Only this exact command is allowed.
+    # Let Claude Code on the laptop restart or turn off this PC over SSH without a password.
+    # Only these exact commands are allowed.
     security.sudo.extraRules = [
       {
         users = [ "randa" ];
         commands = [
           {
             command = "/run/current-system/sw/bin/systemctl reboot";
+            options = [ "NOPASSWD" ];
+          }
+          {
+            command = "/run/current-system/sw/bin/systemctl poweroff";
             options = [ "NOPASSWD" ];
           }
         ];
