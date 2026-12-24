@@ -53,6 +53,25 @@
     LC_TIME = "it_IT.UTF-8";
   };
 
+  # for laptop to home pc connection
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    };
+  };
+  # Lets the laptop find the PC by name, even if its IP changes
+  services.avahi = {
+    enable = true;
+    openFirewall = true;
+    publish = {
+      enable = true;
+      addresses = true;
+    };
+  };
+
   # nvidia stuff
   # nvidia drivers
   services.xserver.videoDrivers = [ "nvidia" ];
@@ -216,9 +235,6 @@
 
   # for thethered hotspot
   services.usbmuxd.enable = true;
-
-  # Enable the OpenSSH daemon.
-  services.openssh.enable = true;
 
   services.displayManager.ly.enable = true;
   # services.displayManager.ly.settings is broken for now;
