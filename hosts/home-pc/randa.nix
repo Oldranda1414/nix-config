@@ -14,12 +14,26 @@
       isNormalUser = true;
       initialPassword = "12345";
       description = "Leonardo Randacio";
-      extraGroups = [ "networkmanager" "wheel" "video" "audio" "docker" ];
+      extraGroups = [ "networkmanager" "wheel" "video" "audio" ];
       shell = pkgs.zsh;
       linger = true;
       packages = with pkgs; [
       ];
     };
+
+    # Let Claude Code on the laptop restart this PC over SSH without a password.
+    # Only this exact command is allowed.
+    security.sudo.extraRules = [
+      {
+        users = [ "randa" ];
+        commands = [
+          {
+            command = "/run/current-system/sw/bin/systemctl reboot";
+            options = [ "NOPASSWD" ];
+          }
+        ];
+      }
+    ];
 
   };
 }
